@@ -15,6 +15,10 @@ export async function proxy(request: NextRequest) {
   // Add the original URL as a header to all requests
   const requestHeaders = new Headers(request.headers);
 
+  // Expose the request pathname so server components (e.g. the language
+  // provider) can scope per-route payloads without client involvement.
+  requestHeaders.set("x-login-pathname", request.nextUrl.pathname);
+
   // Extract "organization" search param from the URL and set it as a header if available
   const organization = request.nextUrl.searchParams.get("organization");
   if (organization) {

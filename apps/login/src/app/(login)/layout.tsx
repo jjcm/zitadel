@@ -2,7 +2,7 @@ import "@/styles/globals.scss";
 
 import { BackgroundWrapper } from "@/components/background-wrapper";
 import { LanguageProvider } from "@/components/language-provider";
-import { LanguageSwitcher } from "@/components/language-switcher";
+import { LanguageSwitcherLazy as LanguageSwitcher } from "@/components/language-switcher-lazy";
 import { Skeleton } from "@/components/skeleton";
 import { ThemeProvider } from "@/components/theme-provider";
 import ThemeSwitch from "@/components/theme-switch";
@@ -19,6 +19,9 @@ import React, { Suspense } from "react";
 const lato = Lato({
   weight: ["400", "700", "900"],
   subsets: ["latin"],
+  // Fonts use font-display swap; preloading them only competes with the
+  // render-blocking stylesheet for first-paint bandwidth.
+  preload: false,
 });
 
 export async function generateMetadata(): Promise<Metadata> {
